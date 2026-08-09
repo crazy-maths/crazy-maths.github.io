@@ -19,7 +19,7 @@ My academic background includes research fellowships at CIDMA (Center for Resear
 
 ## Education
 
-- **PhD in Computer Science**, University of Minho, Aveiro and Porto (2026-)
+- **PhD in Computer Science**, University of Minho, Aveiro and Porto (2026-current)
 - **BSc in Mathematics, Minor in Physics**, University of Aveiro (2022–2025)
   - Final Project: _Gyrogroups_ (Advisor: António Breda D'Azevedo)
 - **BIP in Applied Topology**, University of Linköping (2024)
@@ -36,4 +36,4 @@ My academic background includes research fellowships at CIDMA (Center for Resear
 
 - **Programming Languages:** Python, SQL
 - **Tools:** LaTeX
-- **Languages:** Portuguese (Mother tongue), English (Fluent), German (Intermediate)
+- **Languages:** Portuguese (Native), English (Fluent), German (Intermediate)
