@@ -8,7 +8,8 @@
 
 # Basic Site Settings
 locale: "en-US"
-site_theme: "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
+site_theme: "orange"
+pixel_style: true # retro pixel-art / game look on top of the orange theme. Set to false for the clean version.
 title: "Rodrigo Alves"
 title_separator: "-"
 name: &name "Rodrigo Alves"
@@ -17,7 +18,7 @@ url:
   https://crazy-maths.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
   # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl: "" # the subpath of your site, e.g. "/blog"
-repository: "academicpages/academicpages.github.io"
+repository: "crazy-maths/crazy-maths.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -26,6 +27,9 @@ author:
   # Biographic information
   avatar: "profile.png"
   name: "Rodrigo Alves"
+  short_name: "R. Alves" # highlighted in publication author lists
+  player_class: "Logician"   # shown on the retro player card (pixel_style)
+  phd_start: 2026            # used to compute "PhD · Year N" on the player card
   pronouns: # example: "she/her"
   bio: "PhD Student in Computer Science"
   location: "Portugal"
@@ -187,6 +191,20 @@ exclude:
   - Rakefile
   - README
   - tmp
+  - docker-compose.yaml
+  - _config_docker.yml
+  - _config_dev.yml
+  - markdown_generator
+  - scripts
+  - talkmap.py
+  - "*.ipynb"
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - files/slides1.pdf
+  - files/slides2.pdf
+  - files/slides3.pdf
+  - files/bibtex1.bib
   - vendor
 keep_files:
   - .git
@@ -234,6 +252,7 @@ defaults:
       path: ""
       type: posts
     values:
+      published: false # template placeholder content, hidden
       layout: single
       author_profile: true
       read_time: true
@@ -252,6 +271,7 @@ defaults:
       path: ""
       type: teaching
     values:
+      published: false # template placeholder content, hidden
       layout: single
       author_profile: true
       share: true
@@ -270,6 +290,7 @@ defaults:
       path: ""
       type: portfolio
     values:
+      published: false # template placeholder content, hidden
       layout: single
       author_profile: true
       share: true

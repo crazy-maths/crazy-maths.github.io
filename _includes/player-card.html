@@ -1,0 +1,30 @@
+{% comment %}
+  Retro "player card" shown in the sidebar when site.pixel_style is true.
+  Counts are computed from the publications and talks collections, so they
+  update by themselves when you add a new paper or talk.
+{% endcomment %}
+{% assign n_papers = site.publications | size %}
+{% assign n_talks = site.talks | size %}
+{% assign phd_start = site.author.phd_start | default: 2026 %}
+{% assign this_year = "now" | date: "%Y" | plus: 0 %}
+{% assign phd_year = this_year | minus: phd_start | plus: 1 %}
+
+<div class="player-card" aria-label="Researcher stats">
+  <p class="player-card__head">PLAYER 1</p>
+  <dl class="player-card__stats">
+    <dt>CLASS</dt><dd>{{ site.author.player_class | default: "Researcher" }}</dd>
+    <dt>LEVEL</dt><dd>PhD · Year {{ phd_year }}</dd>
+  </dl>
+
+  {% for stat in (1..2) %}
+    {% if stat == 1 %}{% assign label = "PAPERS" %}{% assign n = n_papers %}{% assign url = "/publications/" %}
+    {% else %}{% assign label = "TALKS" %}{% assign n = n_talks %}{% assign url = "/talks/" %}{% endif %}
+    <a class="player-card__bar" href="{{ base_path }}{{ url }}">
+      <span class="player-card__label">{{ label }}</span>
+      <span class="player-card__segments" aria-hidden="true">
+        {% for i in (1..10) %}<i{% if i <= n %} class="on"{% endif %}></i>{% endfor %}
+      </span>
+      <span class="player-card__count">{{ n }}</span>
+    </a>
+  {% endfor %}
+</div>

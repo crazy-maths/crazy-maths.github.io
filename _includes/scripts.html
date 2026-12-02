@@ -3,3 +3,17 @@
 {% include analytics.html %}
 
 {% include comments-providers/scripts.html %}
+
+<!-- Open links to other websites in a new tab, so visitors don't leave this site.
+     Internal links (same host), in-page anchors and mailto:/tel: stay as they are. -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      if (!/^https?:$/.test(a.protocol) || a.hostname === location.hostname) return;
+      a.target = "_blank";
+      var rel = (a.getAttribute("rel") || "").split(/\s+/);
+      ["noopener", "noreferrer"].forEach(function (r) { if (rel.indexOf(r) < 0) rel.push(r); });
+      a.setAttribute("rel", rel.join(" ").trim());
+    });
+  });
+</script>

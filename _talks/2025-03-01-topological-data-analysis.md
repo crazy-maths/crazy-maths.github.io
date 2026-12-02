@@ -1,7 +1,7 @@
 ---
 title: "Topological Data Analysis: Because your data has more shape than you think"
 collection: talks
-type: "Meeting presentation"
+type: "Talk"
 permalink: /talks/2025-03-01-topological-data-analysis
 venue: "Math in Action, Bialystok University of Technology and University of Aveiro"
 date: 2025-03-01

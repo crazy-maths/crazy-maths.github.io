@@ -1,37 +1,55 @@
-{% include base_path %}
+{% comment %}
+  Publication card. Front-matter fields used:
+    title, date, venue, authors, status (e.g. "In print"), category,
+    paperurl, doi, slidesurl, codeurl, bibtex (multi-line string), and the
+    page body (used as the abstract).
+  Your own name in `authors` is highlighted automatically (site.author.short_name).
+{% endcomment %}
+{% assign me = site.author.short_name | default: site.author.name %}
+{% capture me_bold %}<strong>{{ me }}</strong>{% endcapture %}
+{% assign cat = post.category %}
+{% assign cat_title = site.publication_category[cat].title %}
+{% assign abstract = post.content | strip_html | strip %}
 
-{% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
-{% else %}
-  {% assign title = post.title %}
-{% endif %}
+<article class="pub-card" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="pub-card__meta">
+    {% if cat_title %}<span class="badge">{{ cat_title | remove: " Papers" | remove: " Articles" }}</span>{% endif %}
+    {% if post.status %}<span class="badge badge--outline">{{ post.status }}</span>{% endif %}
+  </div>
 
-<div class="list__item" style="margin-bottom: 1.2rem;">
-  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-    
-    <h5 style="margin-bottom: 0.2rem; font-size: 1em; font-weight: bold;" itemprop="headline">
-      {{ title }}
-    </h5>
-    
-    {% if post.venue %}
-      <p class="archive__item-excerpt" style="font-size: 0.85em; margin-top: 0; margin-bottom: 0.3rem;" itemprop="description">
-        <em>{{ post.venue }}</em>{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}
-      </p>
-    {% endif %}
+  <h3 class="pub-card__title" itemprop="headline">{{ post.title }}</h3>
 
+  {% if post.authors %}
+    <p class="pub-card__authors" itemprop="author">{{ post.authors | replace: me, me_bold }}</p>
+  {% endif %}
+
+  {% if post.venue %}
+    <p class="pub-card__venue">{{ post.venue }}{% if post.date %}, {{ post.date | date: "%Y" }}{% endif %}</p>
+  {% endif %}
+
+  <div class="pub-card__actions">
     {% if post.doi %}
-      <div>
-        <a href="https://doi.org/{{ post.doi }}" class="btn btn--primary btn--small" style="font-size: 0.75em; padding: 0.2rem 0.5rem;" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-fw fa-link" aria-hidden="true"></i> DOI
-        </a>
-      </div>
+      <a class="pill-btn" href="https://doi.org/{{ post.doi }}" target="_blank" rel="noopener"><i class="fas fa-link" aria-hidden="true"></i> DOI</a>
     {% elsif post.paperurl %}
-      <div>
-        <a href="{{ post.paperurl }}" class="btn btn--primary btn--small" style="font-size: 0.75em; padding: 0.2rem 0.5rem;" target="_blank" rel="noopener noreferrer">
-          <i class="fas fa-fw fa-link" aria-hidden="true"></i> Paper
-        </a>
-      </div>
+      <a class="pill-btn" href="{{ post.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>
     {% endif %}
-
-  </article>
-</div>
+    {% if post.slidesurl %}
+      <a class="pill-btn" href="{{ post.slidesurl }}" target="_blank" rel="noopener"><i class="fas fa-chalkboard" aria-hidden="true"></i> Slides</a>
+    {% endif %}
+    {% if post.codeurl %}
+      <a class="pill-btn" href="{{ post.codeurl }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+    {% endif %}
+    {% if abstract != "" %}
+      <details>
+        <summary><i class="fas fa-align-left" aria-hidden="true"></i> Abstract</summary>
+        <div class="pub-card__abstract">{{ post.content }}</div>
+      </details>
+    {% endif %}
+    {% if post.bibtex %}
+      <details>
+        <summary><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</summary>
+        <pre><code>{{ post.bibtex | strip | escape }}</code></pre>
+      </details>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,574 @@
+/* ==========================================================================
+   PIXEL / RETRO GAME LAYER
+   Active only when `pixel_style: true` in _config.yml (adds class="pixel"
+   to <html>). Orange + purple palette, chunky borders, hard shadows,
+   pixel fonts for headings and labels. Body text stays in Inter so it is
+   comfortable to read.
+   ========================================================================== */
+
+$px-title-font : "Press Start 2P", monospace;
+$px-head-font  : "Pixelify Sans", "Press Start 2P", monospace;
+$px-label-font : "VT323", monospace;
+
+/* ---------- Palette ---------- */
+
+html.pixel {
+  --px-ink            : #2a1b3d;   // outlines and hard shadows
+  --px-orange         : #ff7a1a;
+  --px-orange-deep    : #c2410c;
+  --px-purple         : #7c3aed;
+  --px-purple-deep    : #5b21b6;
+  --px-purple-soft    : #ede4ff;
+  --px-grid           : rgba(124, 58, 237, 0.07);
+
+  --global-bg-color               : #fdf6ec;
+  --global-footer-bg-color        : #2a1b3d;
+  --global-text-color             : #2a1b3d;
+  --global-text-color-light       : #6b5a80;
+  --global-border-color           : #2a1b3d;
+  --global-link-color             : #5b21b6;
+  --global-link-color-hover       : #c2410c;
+  --global-link-color-visited     : #5b21b6;
+  --global-masthead-link-color    : #fdf6ec;
+  --global-masthead-link-color-hover : #ff7a1a;
+
+  --accent        : #ff7a1a;
+  --accent-soft   : #ffe8d4;
+  --accent-strong : #b3400b;
+  --card-bg       : #ffffff;
+}
+
+html.pixel[data-theme="dark"] {
+  --px-ink            : #0b0616;
+  --px-orange         : #ff9a3c;
+  --px-orange-deep    : #ff9a3c;
+  --px-purple         : #b388ff;
+  --px-purple-deep    : #c4a1ff;
+  --px-purple-soft    : #2d1b4e;
+  --px-grid           : rgba(179, 136, 255, 0.08);
+
+  --global-bg-color               : #170d2b;
+  --global-footer-bg-color        : #0b0616;
+  --global-text-color             : #f1e8ff;
+  --global-text-color-light       : #b9a6d6;
+  --global-border-color           : #b388ff;
+  --global-link-color             : #ffb066;
+  --global-link-color-hover       : #c4a1ff;
+  --global-link-color-visited     : #ffb066;
+  --global-masthead-link-color    : #f1e8ff;
+  --global-masthead-link-color-hover : #ff9a3c;
+
+  --accent        : #ff9a3c;
+  --accent-soft   : #3a2160;
+  --accent-strong : #ffb066;
+  --card-bg       : #221440;
+}
+
+/* ---------- Page background: faint pixel grid ---------- */
+
+html.pixel body {
+  background-color: var(--global-bg-color);
+  background-image:
+    linear-gradient(var(--px-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--px-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html.pixel ::selection {
+  background: var(--px-orange);
+  color: #fff;
+}
+
+/* ---------- Masthead: purple "HUD" bar ---------- */
+
+html.pixel .masthead {
+  background: var(--px-purple-deep);
+  border-bottom: 4px solid var(--px-ink);
+  box-shadow: 0 4px 0 var(--px-orange);
+}
+
+html.pixel[data-theme="dark"] .masthead { background: #2a1650; }
+
+html.pixel .greedy-nav {
+  background: transparent;
+
+  a {
+    font-family: $px-label-font;
+    font-size: 1.45rem;
+    letter-spacing: 0.04em;
+  }
+
+  .masthead__menu-item--lg a {
+    font-family: $px-title-font;
+    font-size: 0.85rem;
+    color: var(--px-orange);
+  }
+
+  // "selected" underline becomes a chunky orange block
+  .visible-links a::before {
+    height: 4px;
+    background: var(--px-orange);
+  }
+
+  .masthead__menu-item:not(.masthead__menu-item--lg):not(#theme-toggle) a:hover::after {
+    content: " ◀";
+    color: var(--px-orange);
+  }
+
+  button { background: var(--px-orange); }
+}
+
+html.pixel .masthead__inner-wrap,
+html.pixel .greedy-nav,
+html.pixel .greedy-nav .visible-links .masthead__menu-item {
+  background: transparent;
+}
+
+html.pixel .greedy-nav .visible-links a { color: var(--global-masthead-link-color); }
+html.pixel .greedy-nav .visible-links a:hover { color: var(--px-orange); }
+
+// collapsed (mobile) drop-down menu: dark panel so light link text stays readable
+html.pixel .greedy-nav .hidden-links {
+  background: var(--px-ink);
+  border: 3px solid var(--px-orange);
+  border-radius: 0;
+
+  .masthead__menu-item { background: transparent; }
+  a { color: #f1e8ff; }
+  a:hover { color: var(--px-orange); background: transparent; }
+}
+
+html.pixel #theme-toggle a { color: var(--px-orange); }
+
+/* ---------- Headings ---------- */
+
+html.pixel .page__title {
+  font-family: $px-title-font;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+
+  &::before {
+    content: "▶ ";
+    color: var(--px-orange);
+  }
+
+  // blinking cursor instead of the orange bar
+  &::after {
+    content: "_";
+    display: inline;
+    width: auto;
+    height: auto;
+    margin: 0 0 0 0.15em;
+    background: none;
+    color: var(--px-purple);
+    animation: px-blink 1s steps(1) infinite;
+  }
+}
+
+@keyframes px-blink { 50% { opacity: 0; } }
+
+html.pixel .page__content h2,
+html.pixel .archive h2:not(.year-heading) {
+  font-family: $px-head-font;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  &::before {
+    border-radius: 0;
+    width: 0.6em;
+    height: 0.6em;
+    background: var(--px-purple);
+    box-shadow: 3px 3px 0 var(--px-orange);
+  }
+}
+
+html.pixel .year-heading {
+  font-family: $px-title-font;
+  font-size: 0.95rem;
+  color: var(--px-purple-deep);
+
+  &::before {
+    content: "★";
+    color: var(--px-orange);
+  }
+
+  &::after {
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--px-ink) 0 8px, transparent 8px 14px);
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Sidebar ---------- */
+
+html.pixel .author__avatar img {
+  border-radius: 0;
+  border: 4px solid var(--px-ink);
+  padding: 0;
+  box-shadow: 6px 6px 0 var(--px-orange);
+}
+
+html.pixel[data-theme="dark"] .author__avatar img { border-color: var(--px-purple); }
+
+html.pixel .author__name {
+  font-family: $px-head-font;
+  font-size: 1.25rem;
+}
+
+html.pixel .author__bio {
+  font-family: $px-label-font;
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.player-card { display: none; }
+
+html.pixel .player-card {
+  display: block;
+  margin: 1rem 0 1.25rem;
+  padding: 0.6rem 0.75rem 0.7rem;
+  max-width: 240px;
+  background: var(--px-ink);
+  color: #f1e8ff;
+  border: 3px solid var(--px-purple);
+  box-shadow: 5px 5px 0 var(--px-orange);
+  font-family: $px-label-font;
+  font-size: 1.15rem;
+  line-height: 1.1;
+
+  .player-card__head {
+    margin: 0 0 0.4rem;
+    font-family: $px-title-font;
+    font-size: 0.6rem;
+    color: var(--px-orange);
+    animation: px-blink 1.6s steps(1) infinite;
+  }
+
+  .player-card__stats {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.6rem;
+    margin: 0 0 0.5rem;
+
+    dt { color: #b9a6d6; font-weight: normal; margin: 0; }
+    dd { margin: 0; }
+  }
+
+  .player-card__bar {
+    display: grid;
+    grid-template-columns: 4.2em 1fr auto;
+    align-items: center;
+    gap: 0.4rem;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover .player-card__label { color: var(--px-orange); }
+  }
+
+  .player-card__segments {
+    display: flex;
+    gap: 2px;
+
+    i {
+      flex: 1;
+      height: 9px;
+      background: #3d2a5c;
+      &.on { background: var(--px-orange); }
+    }
+  }
+
+  .player-card__bar + .player-card__bar .player-card__segments i.on {
+    background: var(--px-purple);
+  }
+}
+
+/* ---------- Cards, buttons, badges ---------- */
+
+html.pixel .pub-card {
+  border: 3px solid var(--px-ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--px-purple);
+  padding-left: 1.25rem;
+
+  &::before { display: none; }
+
+  &:hover {
+    border-color: var(--px-ink);
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--px-orange);
+  }
+
+  .pub-card__title {
+    font-family: $px-head-font;
+    font-weight: 700;
+    font-size: 1.25em;
+  }
+
+  .pub-card__venue { font-style: normal; }
+}
+
+html.pixel[data-theme="dark"] .pub-card { border-color: var(--px-purple); box-shadow: 6px 6px 0 #000; }
+
+html.pixel .badge {
+  border-radius: 0;
+  font-family: $px-label-font;
+  font-size: 1.05rem;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  padding: 0 0.45rem;
+  background: var(--px-purple);
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--px-ink);
+
+  &--outline {
+    background: var(--px-orange);
+    border: none;
+    color: var(--px-ink);
+  }
+}
+
+html.pixel .pill-btn,
+html.pixel .pub-card details summary {
+  border: 3px solid var(--px-ink);
+  border-radius: 0;
+  background: var(--px-orange);
+  color: var(--px-ink) !important;
+  font-family: $px-label-font;
+  font-size: 1.15rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--px-ink);
+  transition: none;
+
+  &:hover {
+    background: var(--px-purple);
+    color: #fff !important;
+  }
+
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+}
+
+html.pixel .pub-card details[open] summary {
+  background: var(--px-purple);
+  color: #fff !important;
+}
+
+html.pixel .chips li {
+  border-radius: 0;
+  border: 2px solid var(--px-ink);
+  background: var(--card-bg);
+  color: var(--global-text-color);
+  box-shadow: 3px 3px 0 var(--px-orange);
+  font-family: $px-label-font;
+  font-size: 1.2rem;
+  font-weight: normal;
+
+  &:nth-child(even) { box-shadow: 3px 3px 0 var(--px-purple); }
+}
+
+html.pixel .highlight-box {
+  border: 3px solid var(--px-ink);
+  border-radius: 0;
+  background: var(--accent-soft);
+  box-shadow: 6px 6px 0 var(--px-purple);
+
+  .highlight-box__label {
+    font-family: $px-title-font;
+    font-size: 0.6rem;
+    color: var(--px-purple-deep);
+    &::before { content: "! "; color: var(--px-orange); }
+  }
+}
+
+/* ---------- News: terminal / quest log ---------- */
+
+html.pixel .news li { border-bottom: 2px dotted var(--global-text-color-light); }
+
+html.pixel .news .news__date {
+  font-family: $px-label-font;
+  font-size: 1.2rem;
+  color: var(--px-purple-deep);
+  &::before { content: "> "; color: var(--px-orange); }
+}
+
+/* ---------- Talks: square checkpoints on a dashed path ---------- */
+
+html.pixel .talk-timeline::before {
+  width: 4px;
+  background: repeating-linear-gradient(180deg, var(--px-purple) 0 8px, transparent 8px 14px);
+}
+
+html.pixel .talk {
+  &::before {
+    left: -1.55rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 3px solid var(--px-ink);
+    border-radius: 0;
+    background: var(--px-orange);
+    box-shadow: 2px 2px 0 var(--px-purple);
+  }
+
+  .talk__date {
+    font-family: $px-label-font;
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: var(--px-purple-deep);
+  }
+
+  .talk__title {
+    font-family: $px-head-font;
+    font-weight: 700;
+    font-size: 1.2em;
+  }
+}
+
+/* ---------- Achievements (About page) ---------- */
+
+.achievements-section { display: none; }
+html.pixel .achievements-section { display: block; }
+
+html.pixel .achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0 2rem;
+}
+
+html.pixel .achievement {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.7rem;
+  background: var(--card-bg);
+  border: 3px solid var(--px-ink);
+  box-shadow: 4px 4px 0 var(--px-orange);
+  line-height: 1.15;
+
+  &:nth-child(even) { box-shadow: 4px 4px 0 var(--px-purple); }
+
+  &:hover { transform: translate(-2px, -2px); }
+
+  .achievement__icon {
+    flex: 0 0 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    background: var(--px-purple);
+    color: #fff;
+    border: 2px solid var(--px-ink);
+    font-size: 1rem;
+  }
+
+  &:nth-child(even) .achievement__icon { background: var(--px-orange); color: var(--px-ink); }
+
+  .achievement__name {
+    display: block;
+    font-family: $px-head-font;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .achievement__desc {
+    display: block;
+    font-family: $px-label-font;
+    font-size: 1.05rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+html.pixel[data-theme="dark"] .achievement,
+html.pixel[data-theme="dark"] .chips li,
+html.pixel[data-theme="dark"] .highlight-box { border-color: var(--px-purple); }
+
+/* ---------- Footer: dark "game over" strip ---------- */
+
+html.pixel .page__footer {
+  border-top: 4px solid var(--px-orange);
+  color: #b9a6d6;
+  font-family: $px-label-font;
+  font-size: 1.1rem;
+
+  a { color: #f1e8ff; }
+  .fas, .fab, .far, .fal { color: var(--px-orange); }
+}
+
+html.pixel .page__footer-follow .social-icons strong { color: var(--px-orange); }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html.pixel .page__title::after,
+  html.pixel .player-card__head { animation: none; }
+}
+
+/* Mobile "Follow" button in the sidebar */
+html.pixel .author__urls-wrapper button {
+  border: 3px solid var(--px-ink);
+  border-radius: 0;
+  background: var(--px-orange);
+  color: var(--px-ink);
+  box-shadow: 3px 3px 0 var(--px-purple);
+  font-family: $px-label-font;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+/* ---------- Sidebar: game-menu buttons ---------- */
+
+html.pixel .player-card { max-width: none; }
+
+@include breakpoint($large) {
+  html.pixel .author__urls {
+    li.author__desktop {
+      font-family: $px-label-font;
+      font-size: 1.3rem;
+      color: var(--global-text-color);
+    }
+
+    a {
+      border: 3px solid var(--px-ink);
+      border-radius: 0;
+      background: var(--card-bg);
+      box-shadow: 3px 3px 0 var(--px-purple);
+      font-family: $px-label-font;
+      font-size: 1.35rem;
+      font-weight: normal;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1;
+      transition: none;
+
+      &::after { color: var(--px-orange); }
+
+      &:hover {
+        background: var(--px-orange);
+        color: var(--px-ink);
+        box-shadow: 3px 3px 0 var(--px-ink);
+        transform: translate(2px, 0);
+
+        &::after {
+          color: var(--px-ink);
+          animation: px-blink 0.6s steps(1) infinite;
+        }
+
+        i { color: var(--px-ink) !important; }
+      }
+
+      &:active {
+        transform: translate(3px, 3px);
+        box-shadow: none;
+      }
+    }
+
+    a i { color: var(--px-purple) !important; }
+  }
+
+  html.pixel[data-theme="dark"] .author__urls a {
+    border-color: var(--px-purple);
+    box-shadow: 3px 3px 0 #000;
+  }
+}

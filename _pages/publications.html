@@ -7,13 +7,14 @@ author_profile: true
 
 {% include base_path %}
 
-{% assign pubs_by_year = site.publications | group_by_exp: "post", "post.date | date: '%Y'" | sort: "name" %}
+<p>You can also find my work on <a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>{% if site.author.googlescholar %} and <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}.</p>
+
+{% assign pubs_by_year = site.publications | sort: "date" | group_by_exp: "post", "post.date | date: '%Y'" | sort: "name" %}
 
 {% for year_group in pubs_by_year reversed %}
-  <h3 style="font-size: 1.25em; border-bottom: 1px solid #eaeaea; padding-bottom: 0.3em; margin-top: 1.5em; margin-bottom: 0.5em;">{{ year_group.name }}</h3>
-  <div class="entries-list">
-    {% for post in year_group.items %}
-      {% include archive-single-publication.html %}
-    {% endfor %}
-  </div>
+  <h2 class="year-heading">{{ year_group.name }}</h2>
+  {% assign items = year_group.items | reverse %}
+  {% for post in items %}
+    {% include archive-single-publication.html %}
+  {% endfor %}
 {% endfor %}
