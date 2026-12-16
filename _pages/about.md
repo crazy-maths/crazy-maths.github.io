@@ -42,6 +42,7 @@ I hold a BSc in Mathematics with a Minor in Physics from the University of Aveir
 ## Recent News
 
 <ul class="news">
+  <li><span class="news__date">Dec 2026</span><span>Paper <em>"Tool Support for Many-Logic Modal Logic"</em> accepted in the <strong>WADT 2026</strong> selected papers (LNCS, in print).</span></li>
   <li><span class="news__date">Nov 2026</span><span>Talk <em>"What do all logics have in common?"</em> at the <a href="https://sites.google.com/view/eaed-dmat-ua">6th Annual Meeting of DMat-UA PhD Students</a>.</span></li>
   <li><span class="news__date">Oct 2026</span><span>Talk at the <a href="https://www.ieeta.pt/noticias/phd-student-seminar-2/">IEETA PhD Student Seminar</a>.</span></li>
   <li><span class="news__date">2026</span><span>Paper <em>"Taming Paraconsistent Transition Semantics"</em> accepted at <strong>SBMF 2026</strong> (LNCS, in print).</span></li>
